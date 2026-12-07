@@ -13,11 +13,11 @@ Use this file when the PDF is not the Physics MathonGo book already skeletoned a
 
 ## OCR first (before Phase 0 agents)
 
-Session / chapter-wise Maths PDFs live under `C:\Users\tempo\Downloads\Maths` — [maths-folder.md](maths-folder.md). Run `python pyq_ocr_inventory.py --pdf PATH --titles "..."` so **every** in-scope printed title is inventoried (catalog map, or the named TOC block such as Jan 37 = DI+AUC+DE). Inventory **question pages only** (stop before Answer Key / ANSWERS AND SOLUTIONS). Match titles on the **full page**. Concatenate consecutive compact Answer Keys pages. Gate: `printed Q n. == key lines == crop_plan` per title. Then crop (full width, stitch continuation on the same title) and **gemma4** on those packets in parallel. Document AI and glm solvers wait until packets == crops. See the process-order block at the top of `SKILL.md`. TOC page numbers are not counts. Never `get_text` the formula layer.
+Session / chapter-wise Maths PDFs live under `Maths/` — [maths-folder.md](maths-folder.md). Run `python pyq_ocr_inventory.py --pdf PATH --titles "..."` so **every** in-scope printed title is inventoried (catalog map, or the named TOC block such as Jan 37 = DI+AUC+DE). Inventory **question pages only** (stop before Answer Key / ANSWERS AND SOLUTIONS). Match titles on the **full page**. Concatenate consecutive compact Answer Keys pages. Gate: `printed Q n. == key lines == crop_plan` per title. Then crop (full width, stitch continuation on the same title) and **gemma4** on those packets in parallel. Document AI and glm solvers wait until packets == crops. See the process-order block at the top of `SKILL.md`. TOC page numbers are not counts. Never `get_text` the formula layer.
 
 ## Phase 0 — machine
 
-- Python `C:\Python314\python.exe`
+- `python` on `PATH`
 - `pymupdf==1.26.3` (newer `_mupdf.pyd` is blocked by Windows Smart App Control)
 - `files/.env` copied from `Web/.env`: `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `SARVAM_API_KEY`
 - Leave `GEMINI_API_KEY` unused even if present

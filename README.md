@@ -16,10 +16,10 @@ How EduBlast / TestBee turns MathonGo JEE Main PYQ PDFs into the `/chapter-pyq` 
 ## Give it to an agent
 
 1. Copy `.cursor/` into the root of the workspace the agent opens (for us: the `EduBlast` folder that holds `Web/`). Cursor loads `.cursor/skills/*/SKILL.md` and `.cursor/rules/*.mdc` automatically.
-2. Put `pipeline/` where the scripts expect it. They were written for `C:\Users\tempo\Downloads\files` and read PDFs from `C:\Users\tempo\Downloads\Maths\<Chapter>\`. On another machine, search for `Downloads` and fix the paths first.
+2. Run the scripts from `pipeline/`. Point the PDF paths in those scripts at `Maths/<Chapter>/` (your copy of the session books) before the first ingest.
 3. Create `pipeline/.env` from `.env.example`. Never commit it.
 4. `pip install -r pipeline/requirements.txt`. Python 3.14 on Windows, PowerShell, `$env:PYTHONUTF8 = "1"`.
-5. KaTeX probes (`katex_probe.mjs`) load KaTeX from `Web/node_modules`; fix that path to your checkout.
+5. KaTeX probes (`katex_probe.mjs`) load KaTeX from `KATEX_MODULE` when that is set, otherwise from `Web/node_modules` on the original checkout.
 
 Then ask the agent in plain words, e.g. "import the Circle PYQs" or "write solutions for Sequences 2026". The skill descriptions trigger on those.
 
@@ -49,7 +49,7 @@ Then ask the agent in plain words, e.g. "import the Circle PYQs" or "write solut
 
 | Thing | Location |
 |---|---|
-| Database | Supabase project `bytsiknhtcnlxwzgqkrd`, tables `pyq_subjects`, `pyq_units`, `pyq_chapters`, `pyq_topics`, `pyq_questions`, `pyq_question_options`, `pyq_solutions`, `pyq_figures`, `pyq_figure_links` |
+| Database | Supabase project `<your-project-ref>`, tables `pyq_subjects`, `pyq_units`, `pyq_chapters`, `pyq_topics`, `pyq_questions`, `pyq_question_options`, `pyq_solutions`, `pyq_figures`, `pyq_figure_links` |
 | Figures | Storage bucket `pyq`, prefix `math/figures/` |
 | Player code | `testbeeai-ui/TestBee` repo (`Web/`): `lib/chapter-pyq/*`, `components/chapter-pyq/*`, `components/prep-mock/nta/*`, `app/api/chapter-pyq/*` |
 | Chapter ↔ PDF map | `Web/lib/chapter-pyq/pdfChapterMap.ts` |

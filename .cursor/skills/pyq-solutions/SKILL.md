@@ -5,7 +5,7 @@ description: >-
   tips_md/formulas_md coach JSON, a MathonGo solutions PDF, paper OCR write-ups,
   2026 step cards, parallel OCR/partition, popup wrap/wavelength, listing
   headers like 12. (3), PDF image xref figure upload,   crop-vs-popup
-  cross-check, C:\\Users\\tempo\\Downloads\\Maths session PDFs (ANSWERS AND SOLUTIONS
+  cross-check, Maths session PDFs (ANSWERS AND SOLUTIONS
   section), run_pyq_solutions.py, or generate_di_coach.py.
 ---
 
@@ -76,10 +76,10 @@ Every in-scope printed Q has a paper packet, each crop matches the popup line-fo
 6. Only then publish `solution_md` and bust `CHAPTER_PYQ_CACHE_VERSION`.
 
 ```
-cd c:\Users\tempo\Downloads\files
+cd pipeline
 $env:PYTHONUTF8 = "1"
-C:\Python314\python.exe ingest_math_2026_jan_di_solutions.py
-C:\Python314\python.exe layout_math_2026_jan_di_steps.py
+python ingest_math_2026_jan_di_solutions.py
+python layout_math_2026_jan_di_steps.py
 ```
 
 Isolated cache: `files/out-math-2026-jan-di-solutions/`. Next booklet: copy that pair of scripts, new `OUT` folder, same gates. Never send solution PNGs to glm.
@@ -197,9 +197,9 @@ Full-page crops are OCR input only. Students never see MathonGo watermarks.
 ## glm JSON sheet (no printed write-up)
 
 ```
-cd c:\Users\tempo\Downloads\files
+cd pipeline
 $env:PYTHONUTF8 = "1"
-C:\Python314\python.exe run_pyq_solutions.py --book math --chapter 19 --year 2025
+python run_pyq_solutions.py --book math --chapter 19 --year 2025
 ```
 
 `--dry-run` prints the packet and writes nothing. `--overwrite` replaces stored `solution_md`.
@@ -242,9 +242,9 @@ Every in-scope publishable row has parseable JSON (`parsePyqCoachTips` / `parseP
 Rows with no `solution_md` are out of this pool. Write those solutions first, then come back.
 
 ```
-cd c:\Users\tempo\Downloads\files
+cd pipeline
 $env:PYTHONUTF8 = "1"
-C:\Python314\python.exe generate_di_coach.py --years 2023,2024,2025
+python generate_di_coach.py --years 2023,2024,2025
 ```
 
 Any Maths chapter: `generate_pyq_coach.py --chapters N --years 2026 [--ids uuid,uuid] [--overwrite]`. It reads `files/out-math-pyq-coach/glm/{id}.json` first, so `--overwrite` alone republishes the **old** notes. After a solution rewrite, delete those cache files, then run with `--overwrite --ids`.

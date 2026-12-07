@@ -1,6 +1,6 @@
 ---
 name: chapter-pyq
-description: Use when importing JEE Main chapter PYQs, running OCR-first inventory so no printed question is missed, naming a MathonGo PYQ chapter, reading C:\\Users\\tempo\\Downloads\\Maths session PDFs, adding a new PYQ book, republishing extracted questions, or fixing Chapter PYQ stems, KaTeX, figures, tiers, or /chapter-pyq.
+description: Use when importing JEE Main chapter PYQs, running OCR-first inventory so no printed question is missed, naming a MathonGo PYQ chapter, reading Maths session PDFs, adding a new PYQ book, republishing extracted questions, or fixing Chapter PYQ stems, KaTeX, figures, tiers, or /chapter-pyq.
 ---
 
 # Chapter PYQ
@@ -76,7 +76,7 @@ Read these only as needed:
 
 - Mapping + catalog: `Web/lib/chapter-pyq/pdfChapterMap.ts`, `catalog.ts`
 - Spec / plans: `Web/docs/superpowers/specs/2026-09-11-chapter-pyq-physics-import-design.md`
-- Scripts: `c:/Users/tempo/Downloads/files/` (`pyq_ocr_inventory.py`, `pyq_common.py`, `run_chapter_agents.py`, `extract_assets.py`, `build_skeleton.py`, `extract_ocr.py`, `parse_ocr_page.py`, `format_ocr_math.py`, `write_and_publish.py`)
+- Scripts: `pipeline/` (`pyq_ocr_inventory.py`, `pyq_common.py`, `run_chapter_agents.py`, `extract_assets.py`, `build_skeleton.py`, `extract_ocr.py`, `parse_ocr_page.py`, `format_ocr_math.py`, `write_and_publish.py`)
 - Math add-on: [latex-katex.md](latex-katex.md)
 - Maths folder (session PDFs, 29 TOC, leftover chapters): [maths-folder.md](maths-folder.md)
 - New book / new subject: [new-book.md](new-book.md)
@@ -99,8 +99,8 @@ Read these only as needed:
 | `/chapter-pyq` | After every publish, check the list and the chapter page. Login wall ≠ "skipped check" — then verify publishable counts in DB and say the browser could not sign in. |
 | Figures | Stem keys `p{page:03d}_x{xref}` stay immutable. Solution sketches use `sYYYYm_…_qNN_N` (`RASTER_KEY`). Class `nta-mock-img` — never dark-invert. Never Type-3 equation ink. Maths session rules: [maths-folder.md](maths-folder.md). |
 | `auto_ok` today | Two observers agree **and** `glm5.3` matches the PDF key (`extraction_confidence = 1.0`). DeepSeek is not a peer vote — it only counts when GLM returned nothing. Single-observer stays `0.5` and is not `auto_ok`. Do not quote accuracy. |
-| Shell | PowerShell. No `&&`. Set `$env:PYTHONUTF8 = "1"`. Python `C:\Python314\python.exe`. Pin `pymupdf==1.26.3`. |
-| DB | Web / TestBee project `bytsiknhtcnlxwzgqkrd`. Tables `pyq_*`. Bucket `pyq`. |
+| Shell | PowerShell. No `&&`. Set `$env:PYTHONUTF8 = "1"`. `python` on `PATH`. Pin `pymupdf==1.26.3`. |
+| DB | Web / TestBee project `<your-project-ref>`. Tables `pyq_*`. Bucket `pyq`. |
 
 ## Caches — never mix subjects
 
@@ -198,7 +198,7 @@ Do not import `MockPageContent`. Do not use jsdom.
 - Faking a year-card listed-count instead of live publishable rows
 - Running Document AI or glm before the per-question gemma4 OCR packets exist
 - Serialising OCR or solutions one question at a time in chat
-- Uploading `C:\Users\tempo\Downloads\Maths` (or a whole session PDF) without splitting questions / keys / solutions
+- Uploading `Maths/` (or a whole session PDF) without splitting questions / keys / solutions
 - Publishing Maths `page.get_text` as a stem (fractions are shredded)
 - Sourcing `Limits, Continuity and Differentiability\` onto Limits or C&D
 - Numbering 2025 Jan/Apr Maths from the 33-chapter compilation book
