@@ -14,8 +14,8 @@ Progress log required by `CURSOR_PLAN.md` § Reporting. One section appended per
 | | |
 |---|---|
 | Version | **Python 3.14.7** (`tags/v3.14.7:823f032`, Aug 5 2026, MSC v.1944 64-bit) |
-| Path | `C:\Python314\python.exe` |
-| Venv | none — user site-packages at `C:\Users\tempo\AppData\Roaming\Python\Python314\site-packages` |
+| Path | `python` on `PATH` |
+| Venv | none — packages installed into the user site-packages directory |
 
 No Python 3.12 exists on this machine (`py -0` lists only `-V:3.14 *`), so the
 3.12-venv fallback in the brief was not available. It was not needed.
@@ -49,7 +49,7 @@ An Application Control policy has blocked this file.
 Root cause, from `Microsoft-Windows-CodeIntegrity/Operational` event 3077:
 
 ```
-Code Integrity determined that a process (\...\Python314\python.exe) attempted
+Code Integrity determined that a process (\...\python.exe) attempted
 to load \...\site-packages\pymupdf\_mupdf.pyd that did not meet the Enterprise
 signing level requirements or violated code integrity policy
 (Policy ID:{0283ac0f-fff1-49ae-ada1-8a933130cad6})
@@ -91,9 +91,9 @@ API keys, no network.
 ### Commands run
 
 ```powershell
-# from c:\Users\tempo\Downloads\files
-python extract_assets.py "C:\Users\tempo\Downloads\MathonGo PYQ Book (JEE Main 2025 - 2019) - Physics.pdf" ./out --rasterize
-python build_skeleton.py  "C:\Users\tempo\Downloads\MathonGo PYQ Book (JEE Main 2025 - 2019) - Physics.pdf" ./out
+# from pipeline/
+python extract_assets.py "<pdf-dir>/MathonGo PYQ Book (JEE Main 2025 - 2019) - Physics.pdf" ./out --rasterize
+python build_skeleton.py  "<pdf-dir>/MathonGo PYQ Book (JEE Main 2025 - 2019) - Physics.pdf" ./out
 python analyze_skeleton.py
 ```
 
@@ -420,7 +420,7 @@ Two items to carry into Phase 2:
 
 **Date:** 12 Sep 2026
 **Cost:** ₹0
-**Migration:** `Web/supabase/migrations/20261019120000_pyq_question_bank.sql` applied to project `bytsiknhtcnlxwzgqkrd` as `pyq_question_bank`.
+**Migration:** `Web/supabase/migrations/20261019120000_pyq_question_bank.sql` applied to project `<your-project-ref>` as `pyq_question_bank`.
 
 ### Step 3 schema probe
 

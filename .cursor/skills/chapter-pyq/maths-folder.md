@@ -1,4 +1,4 @@
-# Maths source tree (`C:\Users\tempo\Downloads\Maths`)
+# Maths source tree (`Maths/`)
 
 This folder is the Maths PYQ source. **Do not upload it.** Open the named chapter, split the PDF into questions / keys / solutions, then run chapter-pyq (stems) and pyq-solutions (write-ups). One file is usually all three jobs.
 
@@ -10,7 +10,7 @@ This folder is the Maths PYQ source. **Do not upload it.** Open the named chapte
 | `Maths\Mathematics - JEE Main 2025 April … MathonGo.pdf` | Same for April 2025. |
 | `Maths\<Printed title>\YYYY_Jan_….pdf` / `YYYY_Apr_….pdf` | One session booklet for that chapter. |
 | `Maths\<Printed title>\2026_….pdf` | January 2026 only (filename has no month). |
-| `C:\Users\tempo\Downloads\MathonGo PYQ Book (JEE Main 2025 - 2019) - Mathematics.pdf` | **33-chapter compilation.** Never number 2025 Jan/Apr from this book. |
+| `<pdf-dir>/MathonGo PYQ Book (JEE Main 2025 - 2019) - Mathematics.pdf` | **33-chapter compilation.** Never number 2025 Jan/Apr from this book. |
 
 Typical session files: `2023_Jan`, `2023_Apr`, `2024_Jan`, `2024_Apr`, `2026`. Gaps are real — do not invent a missing month (e.g. Sets and Relations has no `2024_Jan`; Heights has only `2023_Apr`).
 
@@ -88,7 +88,7 @@ Click-to-enlarge is already `NtaFigureLightbox`. Ingest does not add a second po
 
 ## Shell
 
-PowerShell. `$env:PYTHONUTF8 = "1"`. Python `C:\Python314\python.exe`. Never embed `$()` in a here-string of `solution_md` (it ate `$(x-1)`). Prefer a `.py` file for SQL/markdown that contains `$`.
+PowerShell. `$env:PYTHONUTF8 = "1"`. `python` on `PATH`. Never embed `$()` in a here-string of `solution_md` (it ate `$(x-1)`). Prefer a `.py` file for SQL/markdown that contains `$`.
 
 ## Red flags — stop
 
